@@ -102,3 +102,13 @@ def test_play_turn_returns_the_values_it_rolled(game, fake_die):
     result = play_turn(game, HoldAt(20))
 
     assert result == [6, 6, 6, 4]
+
+
+def test_play_turn_can_win_the_game(game, fake_die):
+    game.scores["Ada"] = 95
+    game.die = fake_die(6)
+
+    play_turn(game, HoldAt(20))
+
+    assert game.winner == "Ada"
+    assert game.is_over()
