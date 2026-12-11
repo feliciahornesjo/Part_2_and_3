@@ -74,3 +74,11 @@ def test_hold_at_holds_when_holding_wins(game):
     game.turn_total = 5
 
     assert not strategy.wants_to_roll(game)
+
+
+def test_hold_at_rolls_when_holding_is_one_short_of_winning(game):
+    strategy = HoldAt(20)
+    game.scores[game.player] = 95
+    game.turn_total = 4
+
+    assert strategy.wants_to_roll(game)
