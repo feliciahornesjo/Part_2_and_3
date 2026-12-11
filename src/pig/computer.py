@@ -1,11 +1,16 @@
 """Computer players for Pig."""
 
+from pig.game import PigGame
+
 
 class HoldAt:
-    def __init__(self, limit=20):
+    """A computer player that rolls until it reaches a limit or holding wins."""
+
+    def __init__(self, limit: int = 20) -> None:
         self.limit = limit
 
-    def wants_to_roll(self, game):
+    def wants_to_roll(self, game: PigGame) -> bool:
+        """Return True if the computer player wants to roll again."""
         reached_the_limit = game.turn_total >= self.limit
         holding_wins = game.scores[game.player] + game.turn_total >= game.goal
         return not (reached_the_limit or holding_wins)
