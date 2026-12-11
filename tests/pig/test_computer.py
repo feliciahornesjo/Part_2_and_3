@@ -66,3 +66,12 @@ def test_hold_at_10_holds_at_10(game):
     strategy = HoldAt(10)
     game.turn_total = 10
     assert not strategy.wants_to_roll(game)
+
+
+@pytest.mark.xfail(strict=True, reason="HoldAt does not check if holding wins")
+def test_hold_at_holds_when_holding_wins(game):
+    strategy = HoldAt(20)
+    game.scores[game.player] = 95
+    game.turn_total = 5
+
+    assert not strategy.wants_to_roll(game)
