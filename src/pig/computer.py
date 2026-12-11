@@ -16,5 +16,9 @@ class HoldAt:
         return not (reached_the_limit or holding_wins)
 
 
-def play_turn(game, strategy):
-    raise NotImplementedError
+def play_turn(game: PigGame, strategy: HoldAt) -> None:
+    """Play the current player's turn using the given strategy."""
+    while strategy.wants_to_roll(game):
+        game.roll()
+
+    game.hold()
