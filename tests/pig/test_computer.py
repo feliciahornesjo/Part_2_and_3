@@ -112,3 +112,16 @@ def test_play_turn_can_win_the_game(game, fake_die):
 
     assert game.winner == "Ada"
     assert game.is_over()
+
+
+def test_two_computer_players_play_a_whole_game(game):
+    players = {
+        "Ada": HoldAt(20),
+        "Bo": HoldAt(25),
+    }
+
+    while not game.is_over():
+        play_turn(game, players[game.player])
+
+    assert game.winner in players
+    assert game.scores[game.winner] >= game.goal
