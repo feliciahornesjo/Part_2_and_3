@@ -112,11 +112,17 @@ Is TDD always a good way to develop software, or can it sometimes slow down the 
 Writing the tests first helped me understand what the code should do. But sometimes it took extra time to write a test before I could start working on the actual code. I also noticed that some tests passed directly, so I had to check them in another way.
 
 ### What I think now
-I think TDD is a useful way to develop software, especially when the requirements are clear. Writing the tests first helped me focus on what the program should do instead of only focusing on how to write the code.
+### What I think now
 
-I also think the Red, Green and Refactor steps made it easier to work in small steps. When a test failed, I could see what was missing. When it passed, I knew that the new behaviour worked for that test.
+I think TDD is a useful way to develop software. Writing the tests first helped me focus on WHAT the program should do instead of only focusing on HOW to write the code.
 
-At the same time I don't think TDD is always the fastest way to get work done. It takes time to write and understand the tests, especially when you are still learning. For me the process was useful because it helped me understand both the tests and the code better.
+I also think the Red, Green and Refactor steps made it easier to work in small steps.I could see what was missing when a test failed . When it passed I knew that the new behaviour worked for that test.
+
+At the start I found the process interesting and fun. I liked writing the first five tests and seeing how the different steps worked. But as I continued writing more tests the process started to take longer than I expected. It sometimes felt repetitive and I started to lose some of my interest and motivation.
+
+I also realised that writing and understanding all the tests takes time, especially when you are still learning. Sometimes I felt that writing a test took extra time. I also noticed that some tests passed immediately so I had to check them in another way to make sure they were useful.
+
+Overall the process was useful because it helped me understand both the tests and the code better. But still: I don't think TDD is always the fastest way to get work done. I think it is important to find a balance between testing and implementing the actual functionality.
 
 ## 5 Code that is hard to test
 
@@ -126,10 +132,54 @@ characterisation tests, seams, test doubles and monkeypatch.
 -->
 
 ### What I did
+- The hardest part to test was the original code because it used input, output, random dice rolls and sleep.
+- I first wrote characterisation tests using `monkeypatch` and `capsys` to check how the game worked.
+- Then I added seams by passing in the dice, input and output functions. This made it possible to test the game functions directly.
+- I also removed the global scores and made the functions return the updated scores instead.
+- Evidence: Commit "Refactor: pass in input and output, and return the scores instead of a global".
 
 ### An open question
+- How many characterisation tests should you keep after adding unit tests? Is it enough to keep tests for the parts that unit tests do not cover?
 
 ### What I think now
+
+#### Characterisation tests and unit tests
+
+In this exercise, I used two different types of tests: characterisation tests and unit tests. By comparing the two test files, I understood better why we need both.
+
+The characterisation tests in `test_characterisation.py` test the whole game from the outside by running `main()`. I used `monkeypatch` and `capsys` to control the input, dice rolls and waiting time, and to capture the output. These tests helped me check how the game worked before I started changing the code.
+
+The unit tests in `test_play.py` are different because they test smaller parts of the game directly. I used the helper functions `dice()` and `answers()` to give the game fixed dice rolls and answers. I also used `output.append` to collect the messages instead of printing them in the terminal. This makes the tests easier to control and understand.
+
+#### Making code easier to test
+
+One thing I noticed is that the unit tests are much more focused. I can test one function at a time without running the whole game. This was possible after I changed the code and added seams, so I could pass in the dice, input and output.
+
+I think `monkeypatch` is useful when you need to replace things that are difficult to control in tests, such as input, random values or time. In this task I used it in the characterisation tests to control the dice rolls and keyboard input and to avoid waiting during the tests.
+
+But if I need to use `monkeypatch` to replace many things just to test a function it can be a sign that the code should be changed. By passing in the dice, input and output functions as parameters I could test the functions directly without using `monkeypatch`.
+
+I think `monkeypatch` is a good tool for testing existing code but with refactoring it can be better to make the code easier to test by using parameters instead.
+
+#### Test coverage
+
+When I ran the unit tests with coverage the result was 89%. The missing lines were in `roll_die()` and `main()`. These parts connect the game to the real world, for example the keyboard, screen and random dice rolls. The unit tests don't really need to test these parts because they focus more on the game logic.
+
+I learned that different tests are useful for different situations. Characterisation tests are good when you have existing code that is hard to test or change. Unit tests are better when you want to test smaller parts of the code. If a function contains a decision or calculation it can be easier to move it into a separate function and test it with different values.
+
+I also learned that 100% coverage is not always the most important thing. It is more important to have tests that actually check the important parts of the program.
+
+#### Which characterisation tests would I keep?
+
+If I had to choose which characterisation tests to keep then I would keep the tests that check the whole game such as when a player loses a turn after rolling a 1, when the computer wins and a new game starts and when the player wins and quits. These tests check that different parts of the game work together.
+
+I would consider removing the test for different answers because the unit tests already check the `is_hold()` function with different inputs. But still, the characterisation test also checks how these answers affect the actual game. Because of this I think it can still be useful to keep it.
+
+I would not remove tests just because they cover similar behaviour. I would first consider whether they test different levels of the program. The unit tests check individual functions, while the characterisation tests check the game as a whole.
+
+#### Time and what I learned
+
+This exercise took a lot more time than I expected. It took me around 7 hours to complete it. At first it felt like a lot of small changes but I understand now why it is important to take things step by step and test after each change. It also showed me that making code easier to test can take quite a lot of work.
 
 ## 6 Clean code
 
